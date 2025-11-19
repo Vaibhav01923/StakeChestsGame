@@ -1,0 +1,30 @@
+import { useState } from "react";
+import MinesCanvas from "./components/MinesCanvas";
+
+export default function App() {
+  const [playKey, setPlayKey] = useState(0);
+  const [msg, setMsg] = useState("Tap PLAY to start");
+
+  return (
+    <div className="w-full h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#07101a] to-[#0b1220] p-3">
+      <div className="flex items-center gap-3 mb-3">
+        <button
+          className="bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg shadow-lg hover:bg-yellow-300 transition"
+          onClick={() => {
+            setPlayKey((k) => k + 1);
+            setMsg("Starting new round...");
+          }}
+        >
+          PLAY
+        </button>
+
+        <div className="text-gray-400 text-sm">{msg}</div>
+      </div>
+
+      {/* Canvas container – responsive */}
+      <div className="relative w-[1200px] h-[675px] max-w-full max-h-[80vh] aspect-[16/9]">
+        <MinesCanvas playKey={playKey} setMsg={setMsg} />
+      </div>
+    </div>
+  );
+}
